@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Yami Migration Schema",
+  "type": "object",
+  "required": [ "up" ],
+  "properties": {
+    "description": {
+      "type": "string",
+      "description": "Краткое описание миграции."
+    },
+    "author": {
+      "type": "string",
+      "description": "Автор миграции."
+    },
+    "up": {
+      "type": "array",
+      "description": "Список действий для применения миграции.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "create_table": {
+            "type": "object",
+            "required": [ "name", "columns" ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Имя создаваемой таблицы."
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/column"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "column": {
+      "type": "object",
+      "required": [ "name", "type" ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Имя колонки."
+        },
+        "type": {
+          "type": "string",
+          "description": "Тип данных SQL (например: int, varchar(max), uuid).",
+          "examples": [ "int", "varchar(max)", "uuid", "datetime" ]
+        }
+      }
+    }
+  }
+}

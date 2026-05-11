@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=./../../../../src/Yami/schema/yami-migration-schema.json
+description: Пример добавлния таблицы в БД
+author: Вадим Зиновьев
+up:
+  - create_table: 
+      name: simple_table
+      columns:
+        - name: id
+          type: int
+        - name: nkod
+          type: varchar(50)
+        - name: naimp
+          type: varchar(max)

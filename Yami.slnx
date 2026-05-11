@@ -1,3 +1,18 @@
 <Solution>
-  <Project Path="src/Yami/Yami.csproj" />
+  <Folder Name="/.agent/">
+    <File Path=".agent/domain.md" />
+    <File Path=".agent/identity.md" />
+    <File Path=".agent/workflow-audit.md" />
+    <File Path=".agent/workflow-dev.md" />
+    <File Path=".agent/workflow-tests.md" />
+    <File Path="agent.md" />
+  </Folder>
+  <Folder Name="/Solution Items/" />
+  <Folder Name="/src/">
+    <Project Path="src/Yami/Yami.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Yami.IntegraTests/Yami.IntegraTests.csproj" />
+    <Project Path="tests/Yami.UnitTests/Yami.UnitTests.csproj" />
+  </Folder>
 </Solution>

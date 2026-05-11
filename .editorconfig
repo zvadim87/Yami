@@ -1,0 +1,6 @@
+# Настройка ассоциации YAML-схемы для файлов миграций БД
+[*.migr.yaml]
+json_schema = src/Yami/schema/yami-schema.json
+
+[*.migr.yml]
+json_schema = src/Yami/schema/yami-schema.json
