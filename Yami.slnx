@@ -7,6 +7,10 @@
     <File Path=".agent/workflow-tests.md" />
     <File Path="agent.md" />
   </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs/index.md" />
+    <File Path="docs/migration-format.md" />
+  </Folder>
   <Folder Name="/Solution Items/" />
   <Folder Name="/src/">
     <Project Path="src/Yami/Yami.csproj" />
