@@ -24,22 +24,25 @@ down:
     columns:
       - name: id
         type: int
-        primary_key: true
-        autoincrement: true
+        pkey: true
+        identity: true
         nullable: false
       - name: email
         type: varchar(255)
         unique: true
       - name: department_id
         type: int
-        ref: departments(id)
+        index: ix_users_department_id
+        ref_to: departments(id)
         on_delete: cascade
     indexes:
       - name: idx_users_email
-        columns: [email]
+        columns: email desc
         unique: true
-    foreign_keys:
-      - name: fk_users_dept
+      - name: idx_users_email
+        columns: email asc
+    fkeys:
+      - name: ix_users_department_id
         columns: [department_id]
         ref:
           table: departments
@@ -51,7 +54,7 @@ down:
 
 ```yaml
 - drop_table:
-    name: users
+    names: [ users ]
 ```
 
 ### alter_table
@@ -73,7 +76,7 @@ down:
       - name: age
         type: int
         default: 0
-        nullable: true
+        not_null: true
 ```
 
 ### drop_column
@@ -89,12 +92,10 @@ down:
 ```yaml
 - alter_column:
     table: users
-    columns:
-      - name: email
-        type: varchar(300)
-        nullable: true
-      - name: status
-        default: active
+    column: email
+    type: varchar(300)
+    not_null: true
+    
 ```
 
 ## Индексы
